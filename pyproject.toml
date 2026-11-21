@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toml-checker"
+version = "0.1.0"
+description = "零依赖 TOML 校验与摘要 CLI：语法定位、TOML 语法 schema 校验、树状摘要、路径取值"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["toml", "validate", "schema", "配置校验"]
+
+[project.scripts]
+toml-checker = "toml_checker.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["toml_checker*"]

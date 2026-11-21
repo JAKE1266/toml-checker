@@ -1,0 +1,10 @@
+title = "演示配置"
+version = 3
+rate = 0.8
+enabled = true
+tags = ["alpha", "beta", "gamma"]
+
+["项目"]
+"名称" = "浙里"
+"负责人" = "dev@example.com"
+"数量" = 5

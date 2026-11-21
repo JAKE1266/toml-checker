@@ -1,0 +1,25 @@
+[title]
+type = "string"
+required = true
+min = 2
+
+[version]
+type = "integer"
+min = 1
+max = 10
+
+[tags]
+type = "array"
+unique = true
+
+["项目"."名称"]
+type = "string"
+required = true
+
+["项目"."负责人"]
+type = "string"
+pattern = "@"
+
+["项目"."数量"]
+type = "integer"
+min = 1
