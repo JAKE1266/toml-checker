@@ -1,5 +1,11 @@
 # toml-checker
 
+![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Tests](https://img.shields.io/badge/tests-21%20passing-success)
+![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+
 TOML 校验与摘要工具 —— 基于 Python 3.11+ 标准库 `tomllib`，零第三方依赖。
 
 - **语法校验**：错误信息带行列定位（来自 tomllib，原文直出）
@@ -109,6 +115,19 @@ for v in validate(data, schema):
 ```bash
 python -m unittest discover -s tests
 # Ran 21 tests ... OK
+```
+
+
+## 📁 项目结构
+
+```
+toml-checker/
+├── LICENSE
+├── pyproject.toml
+├── samples/
+├── tests/
+├── toml_checker/
+└── README.md
 ```
 
 ## License
