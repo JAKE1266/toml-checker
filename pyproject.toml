@@ -1,18 +1,24 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "toml-checker"
-version = "0.1.0"
+version = "0.1.1"
 description = "零依赖 TOML 校验与摘要 CLI：语法定位、TOML 语法 schema 校验、树状摘要、路径取值"
 readme = "README.md"
-requires-python = ">=3.11"
-license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE", "src/toml_checker/_vendor/tomli/LICENSE"]
 keywords = ["toml", "validate", "schema", "配置校验"]
 
 [project.scripts]
 toml-checker = "toml_checker.__main__:main"
 
 [tool.setuptools.packages.find]
+where = ["src"]
 include = ["toml_checker*"]
+
+[tool.setuptools.package-data]
+"toml_checker._vendor.tomli" = ["py.typed", "LICENSE"]

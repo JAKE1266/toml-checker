@@ -1,12 +1,12 @@
 # toml-checker
 
-![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-21%20passing-success)
+![Tests](https://img.shields.io/badge/tests-23%20passing-success)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 
-TOML 校验与摘要工具 —— 基于 Python 3.11+ 标准库 `tomllib`，零第三方依赖。
+TOML 校验与摘要工具 —— Python 3.11+ 使用标准库 `tomllib`，Python 3.9/3.10 使用内嵌 `tomli`，零第三方运行时依赖。
 
 - **语法校验**：错误信息带行列定位（来自 tomllib，原文直出）
 - **schema 校验**：schema 本身也是 TOML —— 每个 `[路径]` 表定义字段约束，
@@ -15,12 +15,13 @@ TOML 校验与摘要工具 —— 基于 Python 3.11+ 标准库 `tomllib`，零�
 - **取值查询**：`get 项目.名称` 按点分路径取值，方便脚本取配置项
 - **中文友好**：约束描述、违规输出全中文；对 TOML 的中文键加引号规范有明确提示
 
-依赖：Python ≥ 3.11（`tomllib`），无第三方包。
+依赖：Python ≥ 3.9，无第三方包。`tomli 2.2.1` 已内嵌在 `src/toml_checker/_vendor/tomli/`，其 MIT 许可证随包分发。
 
 ## 安装
 
 ```bash
-pip install .
+python -m pip install .
+toml-checker --help
 ```
 
 ## 真实运行示例
@@ -113,8 +114,12 @@ for v in validate(data, schema):
 ## 运行测试
 
 ```bash
-python -m unittest discover -s tests
-# Ran 21 tests ... OK
+python -m pip install .
+python -m pip install build
+python -m unittest discover -s tests -v
+python -m build
+python tests/smoke_installed.py
+# Ran 23 tests ... OK
 ```
 
 
@@ -125,11 +130,14 @@ toml-checker/
 ├── LICENSE
 ├── pyproject.toml
 ├── samples/
-├── tests/
-├── toml_checker/
+├── src/toml_checker/
+│   ├── _vendor/tomli/         # Python 3.9/3.10 的内嵌解析器与许可证
+│   ├── core.py
+│   └── __main__.py
+├── tests/                     # 23 个测试与 wheel 安装冒烟
 └── README.md
 ```
 
 ## License
 
-MIT
+MIT。内嵌 `tomli` 同样采用 MIT 许可证，版权归 Taneli Hukkinen 所有。

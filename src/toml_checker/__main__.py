@@ -14,7 +14,15 @@ from . import __version__
 from .core import TOMLError, load_file, load_text, summary, validate
 
 
+def _configure_standard_streams() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(argv=None) -> int:
+    _configure_standard_streams()
     ap = argparse.ArgumentParser(prog="toml-checker", description="TOML 语法校验、schema 校验与结构摘要")
     ap.add_argument("--version", action="version", version=f"toml-checker {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)

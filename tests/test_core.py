@@ -1,5 +1,6 @@
 import unittest
 
+from toml_checker._vendor import tomli
 from toml_checker.core import TOMLError, load_text, summary, validate
 
 # 注意：TOML 规范要求非 ASCII 键加引号（["项目"]["名称"] 形式）
@@ -85,6 +86,12 @@ class TestLoad(unittest.TestCase):
 
     def test_load_ok(self):
         self.assertEqual(load_text("a = 1")["a"], 1)
+
+    def test_vendored_parser_fallback(self):
+        parsed = tomli.loads('title = "演示"\nversion = 2\n')
+        self.assertEqual(parsed, {"title": "演示", "version": 2})
+        with self.assertRaises(tomli.TOMLDecodeError):
+            tomli.loads("a = \nbroken")
 
 
 class TestValidate(unittest.TestCase):

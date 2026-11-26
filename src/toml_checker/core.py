@@ -1,16 +1,20 @@
 """TOML 加载、轻量 schema 校验与结构摘要。
 
-- 语法解析：标准库 ``tomllib``（Python ≥ 3.11），错误信息带行列定位
+- 语法解析：Python ≥ 3.11 使用标准库 ``tomllib``，低版本回退到内嵌 ``tomli``
 - schema 校验：schema 本身也是 TOML —— 每个 ``[点分路径]`` 表定义一个字段约束
 - 摘要：树状列出结构、类型与规模
 """
 from __future__ import annotations
 
 import re
-import tomllib
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    from ._vendor import tomli as tomllib
 
 _TYPE_CHECKS = {
     "string": lambda v: isinstance(v, str),

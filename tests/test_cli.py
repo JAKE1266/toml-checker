@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import tempfile
@@ -107,6 +108,18 @@ class TestCli(unittest.TestCase):
     def test_missing_file(self):
         r = run_cli("check", "nope.toml", expect=1)
         self.assertIn("文件不存在", r.stderr)
+
+    def test_utf8_output_under_legacy_windows_encoding(self):
+        env = os.environ.copy()
+        env["PYTHONIOENCODING"] = "cp1252"
+        result = subprocess.run(
+            [PY, "-m", "toml_checker", "summary", self.app],
+            capture_output=True,
+            env=env,
+            cwd=ROOT,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", errors="replace"))
+        self.assertIn("演示配置", result.stdout.decode("utf-8"))
 
     def test_bad_schema_file(self):
         bad_schema = make(Path(self.tmp.name), "bs.toml", '[title]\ntype = "magic"\n')
