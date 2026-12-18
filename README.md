@@ -1,3 +1,5 @@
+> **已并入 [pykit](https://github.com/JAKE1266/pykit)，请使用 pykit toml-checker** — 本仓库保留为历史参考。
+
 # toml-checker
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
